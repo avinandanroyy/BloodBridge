@@ -1,0 +1,22 @@
+services:
+  db:
+    image: mysql:8.0
+    container_name: bloodbridge
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: dparujroy
+      MYSQL_DATABASE: bloodbridge
+    ports:
+      - "3307:3306" # Mapped to 3307 so it won't clash with local MySQL on 3306
+    volumes:
+      - mysql_data:/var/lib/mysql
+
+  redis:
+    image: redis:7-alpine
+    container_name: bloodbridge_redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+
+volumes:
+  mysql_data:
